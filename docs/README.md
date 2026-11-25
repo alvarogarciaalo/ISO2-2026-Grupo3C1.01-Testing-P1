@@ -2,6 +2,6 @@
 
 - `enunciado.pdf`: enunciado original del segundo trabajo.
 - Pendiente: `ISO2-2026-Grupo3C1.01-Testing-P1.pdf`, con el diseño razonado de casos de prueba.
-- Pendiente: resultados de Surefire y JaCoCo, enlazados desde la wiki del proyecto.
+- Paso 3, pendiente: pruebas JUnit y resultados de Surefire y JaCoCo, enlazados desde la wiki del proyecto.
 
-No se ha creado un PDF de resolución vacío ni se han implementado programas o pruebas.
+La Pareja 1 realiza el Paso 1 del Problema 1: la implementación está en `src/main/java/`, en la rama `develop`. `src/test/java/` queda sin clases de pruebas para el Paso 3. El PDF con el diseño razonado de casos corresponde al Paso 2 y está pendiente.
