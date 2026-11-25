@@ -1,6 +1,8 @@
 package aparcamiento.ui;
 
 import aparcamiento.dominio.CalculadoraAparcamiento;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.time.DateTimeException;
 import java.time.LocalDateTime;
 import java.util.Scanner;
@@ -65,6 +67,9 @@ public class ConsolaParkingUI {
     }
 
     public static void main(String[] args) {
+        // La terminal debe usar UTF-8 para mostrar el euro y los caracteres acentuados.
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
+        System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
         try (Scanner scanner = new Scanner(System.in)) {
             CalculadoraAparcamiento calculadora = new CalculadoraAparcamiento();
             ConsolaParkingUI ui = new ConsolaParkingUI(calculadora, scanner);
