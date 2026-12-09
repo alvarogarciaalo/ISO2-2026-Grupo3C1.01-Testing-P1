@@ -13,7 +13,7 @@ mvn clean package
 java -jar target/ISO2-2026-Grupo3C1.01-Testing-P1-0.1.0-SNAPSHOT.jar
 ```
 
-En Windows, ejecuta `chcp 65001` en la terminal antes de arrancar el programa para mostrar correctamente el símbolo € y las tildes. La aplicación escribe su salida en UTF-8.
+La aplicación escribe con la codificación de la propia terminal, así que las tildes y la ñ se muestran correctamente sin configuración adicional. Si la terminal no admite el símbolo € (por ejemplo, la página de códigos 850 de Windows), el importe se muestra con «EUR».
 
 Introduce día, mes, año, hora y minuto cuando se soliciten. Cada ejecución calcula una estancia; vuelve a ejecutar `java -jar ...` para calcular otra. Ejemplo: de 10:00 a 11:00 del mismo día, el importe es **1,50 €**.
 
