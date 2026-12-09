@@ -1,8 +1,6 @@
 package aparcamiento.ui;
 
 import aparcamiento.dominio.CalculadoraAparcamiento;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.time.DateTimeException;
 import java.time.LocalDateTime;
 import java.util.Scanner;
@@ -27,7 +25,7 @@ public class ConsolaParkingUI {
             double importeEuros = importeCentimos / 100.0;
 
             System.out.println("----------------------------------------");
-            System.out.printf("Importe total a abonar: %.2f €%n", importeEuros);
+            System.out.printf("Importe total a abonar: %.2f %s%n", importeEuros, simboloMoneda());
             System.out.println("----------------------------------------");
 
         } catch (IllegalArgumentException e) {
@@ -66,10 +64,13 @@ public class ConsolaParkingUI {
         }
     }
 
+    // System.out usa la codificación de la terminal (stdout.encoding). Si esa
+    // codificación no tiene el símbolo del euro (p. ej. CP850 en Windows), se usa "EUR".
+    private static String simboloMoneda() {
+        return System.out.charset().newEncoder().canEncode('€') ? "€" : "EUR";
+    }
+
     public static void main(String[] args) {
-        // La terminal debe usar UTF-8 para mostrar el euro y los caracteres acentuados.
-        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
-        System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
         try (Scanner scanner = new Scanner(System.in)) {
             CalculadoraAparcamiento calculadora = new CalculadoraAparcamiento();
             ConsolaParkingUI ui = new ConsolaParkingUI(calculadora, scanner);
